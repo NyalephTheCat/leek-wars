@@ -77,7 +77,7 @@
 								</div>
 							</rich-tooltip-team>
 						</router-link>
-						<router-link v-for="farmer in fight.farmers2" :key="farmer.id" :event="farmer.id > 0 ? 'click' : ''" :to="'/farmer/' + farmer.id">
+						<router-link v-for="farmer in fight.farmers2" :key="farmer.id" :to="'/farmer/' + farmer.id" @click.capture="farmer.id <= 0 && $event.preventDefault()">
 							<rich-tooltip-farmer :id="farmer.id">
 								<div class="farmer">
 									<avatar :farmer="farmer" /><br>

@@ -51,6 +51,8 @@
     - "Liberation no longer removes the Sterile state: the reduction was applied to the state's identifier, which turned into another state and vanished from the display. A state is all or nothing, only a total reduction (Exasperation) removes it."
     - "The Sterile state icon goes from orange to red, as befits a state you suffer."
     - "In the market, expanding an effect's raw line then selecting another item now updates that line: it kept the previous item's effect type and values (thanks to pakalatak)."
+    - "Garden: the categories still locked (Farmer, Team, Arenas) are legible again in dark mode. Their label, light, was lost on a hardcoded light grey background, and the whole tile was dimmed on top of that, which made the categories impossible to find."
+    - "Clicking a locked garden category, or a leek below level 20 in the arena, no longer opens the matching page: the guard had stopped working since the move to Vue 3."
 
 249:
   title: "AIs in JavaScript, TypeScript and Python, Collection page, and seasonal events."

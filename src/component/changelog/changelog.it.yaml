@@ -51,6 +51,8 @@
     - "Una Liberazione non toglie più lo stato Sterile: la riduzione si applicava all'identificatore dello stato, che diventava un altro stato e spariva dalla visualizzazione. Uno stato è tutto o niente, solo una riduzione totale (Esasperazione) lo toglie."
     - "L'icona dello stato Sterile passa dall'arancione al rosso, come si conviene a uno stato subito."
     - "Al mercato, espandere la riga grezza di un effetto e poi selezionare un altro oggetto ora aggiorna quella riga: conservava il tipo e i valori dell'oggetto precedente (grazie a pakalatak)."
+    - "Orto: le categorie ancora bloccate (Allevatore, Squadra, Arene) tornano leggibili in modalità scura. La loro etichetta, chiara, si perdeva su uno sfondo grigio chiaro scritto a mano nel codice, e l'intera vignetta era sbiadita: le categorie diventavano introvabili."
+    - "Cliccare una categoria bloccata dell'orto, o un porro sotto il livello 20 in arena, non apre più la pagina corrispondente: il controllo non funzionava più dal passaggio a Vue 3."
 
 249:
   title: "IA in JavaScript, TypeScript e Python, pagina Collezione, ed eventi stagionali."

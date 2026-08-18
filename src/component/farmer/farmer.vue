@@ -59,7 +59,6 @@
 							<span>{{ $t('challenge') }}</span>
 						</div>
 					</router-link>
-					<div class="action" icon="question_answer" link="/chat/new/{farmer.id}/{farmer.name}/{farmer.avatar_changed}"></div>
 				</div>
 			</div>
 		</div>
