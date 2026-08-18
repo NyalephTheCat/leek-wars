@@ -40,7 +40,7 @@
 
 							<v-tooltip :disabled="farmerEnabled">
 								<template #activator="{ props }">
-									<router-link v-ripple :class="{ enabled: farmerEnabled }" :event="farmerEnabled ? 'click' : ''" to="/garden/farmer" class="tab">
+									<router-link v-ripple :class="{ enabled: farmerEnabled }" to="/garden/farmer" class="tab" @click.capture="!farmerEnabled && $event.preventDefault()">
 										<div v-bind="props">
 											<h2>{{ $t('category_farmer_fight') }}</h2>
 											<span class="player-count">4</span>&nbsp;<img class="player" src="/image/player.png">
@@ -54,7 +54,7 @@
 
 							<v-tooltip :disabled="teamEnabled">
 								<template #activator="{ props }">
-									<router-link v-ripple :class="{ enabled: teamEnabled, 'router-link-active': category === 'team' }" :event="teamEnabled ? 'click' : ''" to="/garden/team" class="tab">
+									<router-link v-ripple :class="{ enabled: teamEnabled, 'router-link-active': category === 'team' }" to="/garden/team" class="tab" @click.capture="!teamEnabled && $event.preventDefault()">
 										<div v-bind="props">
 											<h2>{{ $t('category_team_fight') }}</h2>
 											<span class="player-count">6</span>&nbsp;<img class="player" src="/image/player.png">
@@ -67,7 +67,7 @@
 							</v-tooltip>
 							<v-tooltip v-if="$store.state.farmer?.br_enabled" :disabled="arenaEnabled">
 								<template #activator="{ props }">
-									<router-link v-ripple :class="{ enabled: arenaEnabled, 'router-link-active': category === 'arena' }" :event="arenaEnabled ? 'click' : ''" to="/garden/arena" class="tab">
+									<router-link v-ripple :class="{ enabled: arenaEnabled, 'router-link-active': category === 'arena' }" to="/garden/arena" class="tab" @click.capture="!arenaEnabled && $event.preventDefault()">
 										<div v-bind="props">
 											<h2>{{ $t('category_arena') }}</h2>
 											<span class="player-count">10-20</span>&nbsp;<img class="player" src="/image/player.png">
@@ -83,7 +83,7 @@
 
 							<v-tooltip :disabled="bossEnabled">
 								<template #activator="{ props }">
-									<router-link v-ripple :class="{ enabled: bossEnabled, 'router-link-active': category === 'boss' }" :event="bossEnabled ? 'click' : ''" to="/garden/boss" class="tab">
+									<router-link v-ripple :class="{ enabled: bossEnabled, 'router-link-active': category === 'boss' }" to="/garden/boss" class="tab" @click.capture="!bossEnabled && $event.preventDefault()">
 										<div v-bind="props">
 											<h2>{{ $t('category_boss_fight') }}</h2>
 											<span class="player-count">8</span>&nbsp;<img class="player" src="/image/player.png">
@@ -290,7 +290,7 @@
 							<div v-if="!LeekWars.arena.enabled">
 								<div class="info"><v-icon>mdi-arrow-down</v-icon> {{ $t('select_leek') }}</div>
 								<div class="opponents">
-									<router-link v-for="leek in $store.state.farmer.leeks" :key="leek.id" v-ripple :to="'/garden/arena/' + leek.id" :class="{disabled: leek.level < 20}" :event="leek.level < 20 ? null : 'click'" class="leek my-leek">
+									<router-link v-for="leek in $store.state.farmer.leeks" :key="leek.id" v-ripple :to="'/garden/arena/' + leek.id" :class="{disabled: leek.level < 20}" class="leek my-leek" @click.capture="leek.level < 20 && $event.preventDefault()">
 										<garden-leek :leek="leek" />
 									</router-link>
 								</div>
@@ -968,10 +968,20 @@
 			background: var(--pure-white);
 			box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12);
 		}
+		// Catégorie verrouillée. Le fond était codé en dur (#ccc) : en mode sombre
+		// le libellé, clair, se retrouvait sur un gris clair, et l'opacité globale
+		// achevait d'effacer la vignette — les catégories devenaient introuvables.
+		// On passe par les variables de thème et on ne ternit que les vignettes.
 		.tab:not(.enabled) {
-			opacity: 0.4;
-			background: #ccc;
+			background: var(--background-disabled);
+			color: var(--text-color-secondary);
 			cursor: default;
+			img {
+				opacity: 0.5;
+			}
+			.player-count {
+				color: inherit;
+			}
 		}
 		.tab h2 {
 			margin: 0;
